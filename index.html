@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6d9ca">
+<title>I left a light on for you · Papercraft</title>
+<link rel="icon" href="assets/goldseal.webp">
+<link rel="preload" href="assets/pinyon.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=53">
+<script type="module" src="card.js?v=60"></script>
+</head>
+<body>
+<canvas id="screen-snow" aria-hidden="true" hidden></canvas>
+<button id="sound" class="sound" title="声音" aria-label="声音" aria-pressed="false">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg>
+</button>
+<button id="previous" class="sound previous" title="返回上一步" aria-label="返回上一步" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M4 12h11a5 5 0 0 1 5 5"/></svg></button>
+<main class="stage" id="stage" data-state="sealed">
+ <div class="mail-scene">
+  <img class="address" src="assets/address.webp" alt="For you. Open your card.">
+  <div class="mail-arrangement">
+   <img class="mail-full" src="assets/mailopen.webp" alt="">
+   <video class="parcel photo-a" src="assets/tree-live.mp4" autoplay muted loop playsinline preload="auto" aria-label="圣诞树实拍视频"></video>
+   <button class="keepsake parcel" id="pull-card" aria-label="Take out the Christmas card" disabled><img src="assets/card-front.webp" alt="Merry Christmas"></button>
+   <img class="mail-pocket" src="assets/pocket.webp" alt="">
+   <img class="parcel star-a" src="assets/stara.webp" alt="">
+   <img class="parcel star-b" src="assets/starb.webp" alt="">
+   <video class="parcel photo-b" src="assets/santa-live.mp4" autoplay muted loop playsinline preload="auto" aria-label="台州圣诞街景视频"></video>
+   <div class="hinge-board" aria-hidden="true"><div class="flap-leaf"><img src="assets/flap-front.webp" alt=""><img src="assets/flap-inner.webp" alt=""></div></div>
+   <img class="pine-branch" src="assets/pine.webp" alt="">
+   <button class="wax-button" id="mail-wax" aria-label="Open the gold wax seal"><img src="assets/goldseal.webp" alt=""></button>
+  </div>
+ </div>
+ <div class="world" id="world">
+  <div class="book" aria-hidden="true">
+   <div class="book-base"></div>
+   <div class="town" id="town">
+    <canvas id="paper-model" aria-hidden="true"></canvas>
+   </div>
+   <p class="message">I left a light on for you.</p>
+   <p class="present-prompt">How many presents can you find? ^^</p>
+   <div class="lid">
+    <div class="lid-out"></div>
+    <div class="lid-in"></div>
+   </div>
+  </div>
+  <p class="paper-3d-unavailable" id="paper-3d-unavailable" hidden>当前浏览器无法显示立体雪镇。</p>
+  <button id="cover" class="cover-hit" aria-label="Open the card. Swipe up, tap, or press Enter." hidden></button>
+  <button id="window" class="window-hit" aria-label="Light the town windows" aria-pressed="false" hidden></button>
+  <button id="santa-hotspot" class="santa-hotspot" aria-label="点击飞行中的圣诞老人领取礼物" hidden></button>
+ </div>
+ <p class="sr-only" id="letter" hidden>I left a light on for you.</p>
+ <p class="sr-only" id="status" aria-live="polite"></p>
+</main>
+<dialog id="gift-dialog" aria-label="纸礼盒">
+ <div class="gift-scene" id="gift-scene" data-phase="closed">
+  <button id="dismiss-gift" class="gift-close" aria-label="关闭礼物">×</button>
+  <div id="gift-art" class="gift-art" hidden>
+   <div id="gift-santa" class="gift-message santa-help" hidden>Best wishing you have a nice holiday with your family and friends.</div>
+   <div id="gift-hotpot" class="gift-message gift-voucher hotpot-voucher" hidden><strong>HOT POT DINNER</strong><span>Redeem this voucher for a Chinese hot pot dinner—on me.</span><span>My favorite food, shared with you.</span><small>Valid until we meet again.</small></div>
+   <div id="gift-coffee" class="gift-message gift-voucher coffee-voucher" hidden><strong>COFFEE IS ON ME</strong><span>Present this voucher for a cup of coffee you’ll love.</span><small>Valid until: the next time we meet.</small></div>
+   <div id="gift-photos" class="gift-photos" hidden><img src="assets/cat-snoozing.jpg" alt="Sleepy grey cat"><img src="assets/cat-standing.webp" alt="Grey cat standing on a cat tree"></div>
+  </div>
+  <canvas id="gift-box-model" aria-hidden="true"></canvas>
+  <button id="gift-lid" class="gift-lid" type="button" aria-label="掀开礼盒"></button>
+ </div>
+</dialog>
+</body>
+</html>

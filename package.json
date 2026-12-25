@@ -1,0 +1,8 @@
+{
+  "name": "winter-town-papercraft-christmas-card",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
